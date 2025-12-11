@@ -5,10 +5,14 @@ import time
 import argparse
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--port", required=True, help="COM port, e.g. COM3", default="COM15")
+parser.add_argument(
+    "--port", required=True, help="COM port, e.g. COM3", default="COM15"
+)
 parser.add_argument("--baud", type=int, default=115200)
 parser.add_argument("--camera", type=int, default=0)
-parser.add_argument("--threshold", type=int, default=7, help="frames required to stabilize count")
+parser.add_argument(
+    "--threshold", type=int, default=7, help="frames required to stabilize count"
+)
 args = parser.parse_args()
 
 try:
@@ -22,8 +26,13 @@ mp_hands = mp.solutions.hands
 mp_draw = mp.solutions.drawing_utils
 
 cap = cv2.VideoCapture(args.camera)
-hands = mp_hands.Hands(static_image_mode=False, max_num_hands=2,
-                       min_detection_confidence=0.5, min_tracking_confidence=0.5)
+hands = mp_hands.Hands(
+    static_image_mode=False,
+    max_num_hands=2,
+    min_detection_confidence=0.2,
+    min_tracking_confidence=0.2,
+)
+
 
 def count_fingers_single(landmarks, handedness_label):
     tips = [4, 8, 12, 16, 20]
@@ -43,6 +52,7 @@ def count_fingers_single(landmarks, handedness_label):
         if landmarks[tip_i].y < landmarks[pip_i].y:
             count += 1
     return count
+
 
 stable_count = 0
 last_reported = None
@@ -93,11 +103,19 @@ try:
 
         # overlay text
         status = "STOP" if total_fingers == 0 else "ACTIVE"
-        cv2.putText(frame, f"Fingers: {total_fingers} [{status}]", (10,30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0,255,0) if total_fingers > 0 else (0,0,255), 2)
+        cv2.putText(
+            frame,
+            f"Fingers: {total_fingers} [{status}]",
+            (10, 30),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1,
+            (0, 255, 0) if total_fingers > 0 else (0, 0, 255),
+            2,
+        )
         cv2.imshow("Hand control (press q to quit)", frame)
 
         key = cv2.waitKey(1) & 0xFF
-        if key == ord('q'):
+        if key == ord("q"):
             break
 
 finally:

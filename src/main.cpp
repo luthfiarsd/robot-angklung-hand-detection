@@ -2,7 +2,7 @@
 
 int relayPins[8] = {9, 8, 7, 6, 5, 4, 3, 2};
 
-int delayTime = 200;
+int delayTime = 20;
 
 void setup()
 {
@@ -22,7 +22,7 @@ void playTone(int index, int duration)
   digitalWrite(relayPins[index], LOW);
   delay(duration);
   digitalWrite(relayPins[index], HIGH);
-  delay(100);
+  delay(20);
 }
 
 // Global state to remember current active note
